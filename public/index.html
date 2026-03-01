@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Premium Fragrance</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">AURA</div>
+            <ul class="nav-links">
+                <li><a href="#about">The Scent</a></li>
+                <li><a href="#pricing">Collection</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+            </ul>
+        </nav>
+        <div class="hero-content">
+            <div class="text-content">
+                <h1>Essence of Elegance</h1>
+                <p class="tagline">Awaken your senses with Aura. A timeless fragrance crafted for the modern soul.</p>
+                <a href="#lead-form" class="cta-button">Discover Aura</a>
+            </div>
+            <div class="image-content">
+                <div class="image-glow"></div>
+                <img src="hero.png" alt="Aura Perfume Bottle" class="hero-image">
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="product-description">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Art of Perfumery</h2>
+                <div class="divider"></div>
+                <p class="subtitle">A symphony of carefully curated notes</p>
+            </div>
+            <div class="notes-grid">
+                <div class="note-card">
+                    <div class="note-icon">✨</div>
+                    <h3>Top Notes</h3>
+                    <p>Bergamot, Mandarine, and White Peach—a burst of luminous freshness that captivates instantly.</p>
+                </div>
+                <div class="note-card">
+                    <div class="note-icon">🌸</div>
+                    <h3>Heart Notes</h3>
+                    <p>Jasmine, Rose, and Orange Blossom pour a rich, floral sophistication deeply into the soul.</p>
+                </div>
+                <div class="note-card">
+                    <div class="note-icon">🪵</div>
+                    <h3>Base Notes</h3>
+                    <p>Vanilla, Sandalwood, and Musk wrap you in a warm, luxurious, and lingering embrace.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Collection</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="pricing-cards">
+                <div class="price-card">
+                    <h3>Aura Classic</h3>
+                    <p class="volume">50ml / 1.7 oz</p>
+                    <p class="price">$120</p>
+                    <a href="#lead-form" class="btn outline">Reserve</a>
+                </div>
+                <div class="price-card featured">
+                    <div class="badge">Most Popular</div>
+                    <h3>Aura Intense</h3>
+                    <p class="volume">100ml / 3.4 oz</p>
+                    <p class="price">$185</p>
+                    <a href="#lead-form" class="btn solid">Reserve</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>What They Say</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Absolutely mesmerizing. It lasts all day and I get compliments everywhere I go.
+                        The packaging is equally stunning."</p>
+                    <p class="author">— Eleanor R.</p>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"The perfect balance of floral and woody notes. It has undeniably become my
+                        signature elegant scent."</p>
+                    <p class="author">— Sophia M.</p>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"An elegant fragrance that feels truly bespoke. It evolves beautifully on the skin
+                        throughout the day."</p>
+                    <p class="author">— James T.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lead-form" class="lead-capture">
+        <div class="container">
+            <div class="form-wrapper">
+                <h2>Join the Exclusive List</h2>
+                <p>Sign up to receive early access and a 10% discount on your first order. Stock is limited.</p>
+                <form id="waitlist-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="jane@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10,15}"
+                            placeholder="1234567890">
+                        <small class="hint">Please enter 10-15 digits without spaces or special characters.</small>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submit-btn">Secure My Spot</button>
+                    <div class="success-message" id="success-message">
+                        <div class="check-icon">✓</div>
+                        Thank you! You've been successfully added to the exclusive list.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">AURA</div>
+                <p>&copy; 2026 Aura Perfumes. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('waitlist-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.innerHTML = 'Processing...';
+            btn.style.opacity = '0.7';
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+
+            try {
+                const res = await fetch('/api/leads', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (res.ok) {
+                    btn.style.display = 'none';
+                    document.getElementById('success-message').style.display = 'block';
+                    this.reset(); // clear form
+                } else {
+                    btn.innerHTML = 'Error. Try Again';
+                    btn.style.opacity = '1';
+                }
+            } catch (err) {
+                console.error('Submission error:', err);
+                btn.innerHTML = 'Error. Try Again';
+                btn.style.opacity = '1';
+            }
+        });
+
+        // Add smooth reveal styling for scrolling
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.note-card, .price-card, .testimonial').forEach(el => {
+            el.classList.add('hidden-reveal');
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>

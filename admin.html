@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Admin | Dashboard</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #c9a96e;
+            --bg-light: #fdfdfc;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --border: #eaeaea;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f9f9f9;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: #666;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        .date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">AURA ADMIN</div>
+        <button class="logout-btn" id="logout-btn">Logout</button>
+    </header>
+
+    <div class="container">
+        <h2>Leads Captured</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Date Submitted</th>
+                    </tr>
+                </thead>
+                <tbody id="leads-body">
+                    <!-- Leads will be populated here -->
+                </tbody>
+            </table>
+            <div id="empty-state" class="empty-state" style="display: none;">
+                No leads captured yet.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fetch leads on load
+        async function fetchLeads() {
+            try {
+                const res = await fetch('/api/leads');
+                if (res.status === 401) {
+                    window.location.href = '/login';
+                    return;
+                }
+                const leads = await res.json();
+
+                const tbody = document.getElementById('leads-body');
+                const emptyState = document.getElementById('empty-state');
+
+                if (leads.length === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    leads.forEach(lead => {
+                        const tr = document.createElement('tr');
+                        const date = new Date(lead.created_at).toLocaleString();
+
+                        tr.innerHTML = `
+                            <td>#${lead.id}</td>
+                            <td><strong>${lead.name}</strong></td>
+                            <td><a href="mailto:${lead.email}" style="color:var(--secondary-color); text-decoration:none;">${lead.email}</a></td>
+                            <td>${lead.phone || 'N/A'}</td>
+                            <td class="date">${date}</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            } catch (error) {
+                console.error('Error fetching leads:', error);
+            }
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = '/login';
+        });
+
+        fetchLeads();
+    </script>
+</body>
+
+</html>
